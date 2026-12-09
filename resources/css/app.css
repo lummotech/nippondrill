@@ -1,0 +1,685 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Breakpoints */
+  --breakpoint-xs: 380px;
+
+  /* Brand & Semantic Colors */
+  --color-brand-red: #C81E2B;
+  --color-brand-red-soft: #FFEDEB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+
+  /* Light Palette */
+  --color-light-primary: #C81E2B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #A10019;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #832525;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFE1DF;
+  --color-light-on-secondary-container: #68000C;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #271716;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #F5E6E5;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF6F5;
+  --color-light-surface-container: #FFECEB;
+  --color-light-surface-container-high: #FFE1DF;
+  --color-light-surface-container-highest: #FADCD9;
+  --color-light-on-surface: #271716;
+  --color-light-surface-variant: #FFE9E7;
+  --color-light-on-surface-variant: #5B403E;
+  --color-light-outline: #906F6D;
+  --color-light-outline-variant: #E4BDBB;
+  --color-light-inverse-surface: #271716;
+  --color-light-inverse-on-surface: #FFFFFF;
+  --color-light-inverse-primary: #FFB3AE;
+
+  /* Dark Palette */
+  --color-dark-primary: #FFB3AE;
+  --color-dark-on-primary: #68000C;
+  --color-dark-primary-container: #C81E2B;
+  --color-dark-on-primary-container: #FFDEDB;
+  --color-dark-secondary: #FFB3AE;
+  --color-dark-on-secondary: #630D12;
+  --color-dark-secondary-container: #832525;
+  --color-dark-on-secondary-container: #FF9994;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #1E0F0E;
+  --color-dark-on-background: #FADCD9;
+  --color-dark-surface: #1E0F0E;
+  --color-dark-surface-dim: #1E0F0E;
+  --color-dark-surface-bright: #483433;
+  --color-dark-surface-container-lowest: #180A09;
+  --color-dark-surface-container-low: #271716;
+  --color-dark-surface-container: #2C1B1A;
+  --color-dark-surface-container-high: #372624;
+  --color-dark-surface-container-highest: #43302F;
+  --color-dark-on-surface: #FADCD9;
+  --color-dark-surface-variant: #5B403E;
+  --color-dark-on-surface-variant: #E4BDBB;
+  --color-dark-outline: #AB8886;
+  --color-dark-outline-variant: #5B403E;
+  --color-dark-inverse-surface: #FADCD9;
+  --color-dark-inverse-on-surface: #3E2C2B;
+  --color-dark-inverse-primary: #BC1224;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Font Families */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "M PLUS Rounded 1c", sans-serif;
+  --font-headline: "M PLUS Rounded 1c", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Font Sizes & Typographic Tokens */
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.3px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.2px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.3px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Transition Timing Functions */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Custom Transition Duration & Delay Utilities */
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 250ms;
+}
+
+@utility duration-surface-exit {
+  transition-duration: 150ms;
+}
+
+@utility delay-state-change {
+  transition-delay: 0ms;
+}
+
+@utility delay-surface-enter {
+  transition-delay: 0ms;
+}
+
+@utility delay-surface-exit {
+  transition-delay: 0ms;
+}
+
+/* Material Symbols Icon Normalization */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Lightweight Drill Micro-Animations */
+@keyframes kana-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kana-correct-bounce {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kana-wrong-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes score-bump {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes drill-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kanji-meaning-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-kana-in {
+  animation: kana-pop-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.animate-kana-correct {
+  animation: kana-correct-bounce 320ms ease-out both;
+}
+
+.animate-kana-shake {
+  animation: kana-wrong-shake 280ms ease-in-out both;
+}
+
+.animate-score-bump {
+  animation: score-bump 240ms ease-out both;
+}
+
+.animate-meaning-reveal {
+  animation: kanji-meaning-reveal 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.animate-drill-progress {
+  transform-origin: left center;
+  animation: drill-progress-fill 650ms linear forwards;
+}
+
+.animate-drill-progress-word {
+  transform-origin: left center;
+  animation: drill-progress-fill 1100ms linear forwards;
+}
+
+.animate-drill-progress-kanji {
+  transform-origin: left center;
+  animation: drill-progress-fill 1650ms linear forwards;
+}
+
+.animate-drill-progress-write {
+  transform-origin: left center;
+  animation: drill-progress-fill 2200ms linear forwards;
+}
+
+@keyframes write-start-ring {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.write-start-pulse {
+  animation: write-start-ring 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kana-in,
+  .animate-kana-correct,
+  .animate-kana-shake,
+  .animate-score-bump,
+  .animate-meaning-reveal,
+  .animate-drill-progress,
+  .animate-drill-progress-word,
+  .animate-drill-progress-kanji,
+  .animate-drill-progress-write,
+  .write-start-pulse {
+    animation: none !important;
+  }
+}
+
+/* Traditional Japanese Wagara Textures (Pure Inline SVG — Zero Extra Requests) */
+.bg-jp-shippo {
+  background-color: #FFFCFB;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23C81E2B' stroke-opacity='0.065' stroke-width='1'%3E%3Ccircle cx='22' cy='22' r='22'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='44' cy='0' r='22'/%3E%3Ccircle cx='0' cy='44' r='22'/%3E%3Ccircle cx='44' cy='44' r='22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+.bg-jp-seigaiha {
+  background-color: #FFF6F5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg stroke='%23C81E2B' stroke-opacity='0.1' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='0' cy='0' r='11' fill='none'/%3E%3Ccircle cx='0' cy='0' r='6' fill='none'/%3E%3Ccircle cx='32' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='32' cy='0' r='11' fill='none'/%3E%3Ccircle cx='32' cy='0' r='6' fill='none'/%3E%3Ccircle cx='64' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='64' cy='0' r='11' fill='none'/%3E%3Ccircle cx='64' cy='0' r='6' fill='none'/%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none'/%3E%3Ccircle cx='48' cy='16' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='48' cy='16' r='11' fill='none'/%3E%3Ccircle cx='48' cy='16' r='6' fill='none'/%3E%3Ccircle cx='0' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='0' cy='32' r='11' fill='none'/%3E%3Ccircle cx='0' cy='32' r='6' fill='none'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none'/%3E%3Ccircle cx='64' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='64' cy='32' r='11' fill='none'/%3E%3Ccircle cx='64' cy='32' r='6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 32px;
+}
+
+/* Hero Seigaiha with Subtle Hinomaru Sunrise Glow & Drifting Sakura Petals */
+@keyframes sakura-drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 220px 160px;
+  }
+}
+
+.bg-jp-seigaiha-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFF6F5;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 30, 43, 0.08) 0%, rgba(255, 246, 245, 0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg stroke='%23C81E2B' stroke-opacity='0.1' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='0' cy='0' r='11' fill='none'/%3E%3Ccircle cx='0' cy='0' r='6' fill='none'/%3E%3Ccircle cx='32' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='32' cy='0' r='11' fill='none'/%3E%3Ccircle cx='32' cy='0' r='6' fill='none'/%3E%3Ccircle cx='64' cy='0' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='64' cy='0' r='11' fill='none'/%3E%3Ccircle cx='64' cy='0' r='6' fill='none'/%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none'/%3E%3Ccircle cx='48' cy='16' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='48' cy='16' r='11' fill='none'/%3E%3Ccircle cx='48' cy='16' r='6' fill='none'/%3E%3Ccircle cx='0' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='0' cy='32' r='11' fill='none'/%3E%3Ccircle cx='0' cy='32' r='6' fill='none'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none'/%3E%3Ccircle cx='64' cy='32' r='16' fill='%23FFF6F5'/%3E%3Ccircle cx='64' cy='32' r='11' fill='none'/%3E%3Ccircle cx='64' cy='32' r='6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 64px 32px;
+}
+
+.bg-jp-seigaiha-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    none,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg fill='%23E87584' fill-opacity='0.34'%3E%3Cpath d='M36 22c4-5 11-5 13 0-3 4-7 7-13 9 0-4 0-7 0-9z' transform='rotate(-22 42 26)'/%3E%3Cpath d='M162 46c4-4 10-4 12 1-3 3-6 6-12 7 0-3 0-6 0-8z' transform='rotate(28 168 50)'/%3E%3Cpath d='M98 112c3-4 9-4 11 0-3 3-6 6-11 7 0-3 0-5 0-7z' transform='rotate(-38 103 115)'/%3E%3Cpath d='M196 124c4-4 9-4 11 1-3 3-6 5-11 6 0-3 0-5 0-7z' transform='rotate(16 201 127)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 220px 160px;
+  animation: sakura-drift 28s linear infinite;
+}
+
+/* Hanko (Japanese Vermilion Stamp) Seal Micro-Interaction */
+.jp-hanko {
+  box-shadow: 0 0 0 2px rgba(200, 30, 43, 0.16), 0 4px 10px -2px rgba(200, 30, 43, 0.28);
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 220ms ease-out;
+}
+
+a:hover .jp-hanko,
+.jp-hanko:hover {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 0 0 3px rgba(200, 30, 43, 0.24), 0 6px 14px -2px rgba(200, 30, 43, 0.34);
+}
+
+/* Japanese Module Card (Fude Brush Top Stroke + Warm Vermilion Lift) */
+.jp-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease-out, border-color 180ms ease-out;
+}
+
+.jp-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #C81E2B 0%, #E85D68 65%, rgba(200, 30, 43, 0.15) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.jp-card:hover {
+  transform: translateY(-3px);
+  border-color: #C81E2B;
+  box-shadow: 0 12px 26px -12px rgba(200, 30, 43, 0.26), 0 4px 10px -4px rgba(39, 23, 22, 0.06);
+}
+
+.jp-card:hover::before {
+  transform: scaleX(1);
+}
+
+.jp-card .jp-card-icon {
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 180ms ease-out, color 180ms ease-out;
+}
+
+.jp-card:hover .jp-card-icon {
+  transform: scale(1.08) rotate(-5deg);
+  background-color: #C81E2B;
+  color: #FFFFFF;
+}
+
+/* Consistent pointer cursor on interactive buttons in Tailwind v4 */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Consistent subtle hover feedback on FAQ / Guide accordions */
+details.group {
+  transition: border-color 160ms ease-out;
+}
+
+details.group:hover {
+  border-color: rgba(200, 30, 43, 0.48);
+}
+
+/* Japanese Primary CTA Button (Silk Sheen + Arrow Glide) */
+.jp-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease-out, box-shadow 200ms ease-out;
+}
+
+.jp-btn:focus-visible {
+  outline: 2px solid #C81E2B;
+  outline-offset: 2px;
+}
+
+.jp-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 520ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.jp-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 18px -6px rgba(200, 30, 43, 0.45);
+}
+
+.jp-btn.bg-success:hover:not(:disabled) {
+  box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.38);
+}
+
+.jp-btn:hover:not(:disabled)::after {
+  transform: translateX(110%);
+}
+
+.jp-btn .jp-btn-arrow {
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.jp-btn:hover:not(:disabled) .jp-btn-arrow,
+.jp-card:hover .jp-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Karuta-Style Kana Chart Tile Hover */
+.jp-kana-tile {
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2), border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 180ms ease-out;
+}
+
+.jp-kana-tile:hover {
+  transform: translateY(-2px);
+  border-color: #C81E2B;
+  background-color: #FFF6F5;
+  box-shadow: 0 8px 16px -8px rgba(200, 30, 43, 0.28);
+}
+
+.jp-kana-tile .jp-kana-glyph {
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2), color 150ms ease-out;
+}
+
+.jp-kana-tile:hover .jp-kana-glyph {
+  transform: scale(1.1);
+  color: #C81E2B;
+}
+
+/* Karuta-Style Quiz Answer Option Hover */
+.jp-opt-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 18px -10px rgba(200, 30, 43, 0.32);
+}
+
+/* Japanese-Themed Loading Animations (Enso Brush Circle, Sakura Orbit, Washi Shimmer) */
+@keyframes jp-enso-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jp-enso-breathe {
+  0% {
+    stroke-dashoffset: 185;
+  }
+  50% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 185;
+  }
+}
+
+@keyframes jp-hanko-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 30, 43, 0.25);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 8px rgba(200, 30, 43, 0);
+  }
+}
+
+@keyframes jp-sakura-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes jp-washi-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes jp-nav-ribbon {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(0%) scaleX(0.7);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.35);
+  }
+}
+
+.jp-enso-ring {
+  animation: jp-enso-spin 2.2s linear infinite;
+  transform-origin: center;
+}
+
+.jp-enso-stroke {
+  stroke-dasharray: 220;
+  animation: jp-enso-breathe 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.jp-sakura-orbit {
+  animation: jp-sakura-orbit 4.4s linear infinite;
+  transform-origin: center;
+}
+
+.jp-hanko-loader {
+  animation: jp-hanko-pulse 1.8s ease-in-out infinite;
+}
+
+.jp-skeleton-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    #FFF6F5 18%,
+    #FFE5E2 38%,
+    #FFF9F8 56%,
+    #FFF6F5 78%
+  );
+  background-size: 220% 100%;
+  animation: jp-washi-shimmer 1.45s ease-in-out infinite;
+}
+
+.jp-nav-ribbon-bar {
+  animation: jp-nav-ribbon 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-jp-seigaiha-hero::before,
+  .jp-enso-ring,
+  .jp-enso-stroke,
+  .jp-sakura-orbit,
+  .jp-hanko-loader,
+  .jp-skeleton-card,
+  .jp-nav-ribbon-bar {
+    animation: none !important;
+  }
+  .jp-card:hover,
+  .jp-card:hover .jp-card-icon,
+  .jp-hanko:hover,
+  a:hover .jp-hanko,
+  .jp-kana-tile:hover,
+  .jp-kana-tile:hover .jp-kana-glyph,
+  .jp-btn:hover .jp-btn-arrow,
+  .jp-card:hover .jp-btn-arrow {
+    transform: none !important;
+  }
+  .jp-btn::after {
+    display: none;
+  }
+}
+
+/* Performance: skip off-screen layout/paint for large card grids */
+#kotoba-grid > article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+}
+
+#kanji-grid > button {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 116px;
+}
